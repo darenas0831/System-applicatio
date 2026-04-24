@@ -1,8 +1,11 @@
 import sql from "@/lib/db";
 export const dynamic = 'force-dynamic';
 
-import { Hammer, Settings, LogOut, ChevronRight, HardDrive, Wrench } from "lucide-react";
+import { Hammer, Settings, LogOut, ChevronRight, HardDrive, Wrench, User } from "lucide-react";
 import Link from 'next/link';
+import { handleLogout } from "@/lib/actions";
+import { getSession } from "@/lib/auth";
+
 
 async function getStats() {
   const stats = await sql`
@@ -29,6 +32,9 @@ async function getStats() {
 
 export default async function HomePage() {
   const stats = await getStats();
+  const session = await getSession();
+  const user = session?.user;
+
 
   const menuItems = [
     { 
@@ -68,7 +74,15 @@ export default async function HomePage() {
              </div>
              <div>
                 <h1 className="text-2xl font-black font-outfit tracking-tight leading-none">FLURED</h1>
-                <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1.5 rounded uppercase tracking-widest">Technical</span>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-1.5 rounded uppercase tracking-widest">Technical</span>
+                  {user && (
+                    <span className="text-[10px] font-bold text-slate-500 bg-slate-800 px-1.5 rounded uppercase tracking-widest flex items-center gap-1">
+                      <User className="w-2 h-2" /> {user.name}
+                    </span>
+                  )}
+                </div>
+
              </div>
           </div>
           <div className="flex gap-2">
@@ -132,11 +146,14 @@ export default async function HomePage() {
 
       {/* Footer Nav */}
       <footer className="p-6">
-        <button className="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-red-400 transition-colors py-4">
-          <LogOut className="w-4 h-4" />
-          <span className="text-sm font-medium">Cerrar Sesión Técnico</span>
-        </button>
+        <form action={handleLogout}>
+          <button type="submit" className="w-full flex items-center justify-center gap-2 text-slate-400 hover:text-red-400 transition-colors py-4">
+            <LogOut className="w-4 h-4" />
+            <span className="text-sm font-medium">Cerrar Sesión Técnico</span>
+          </button>
+        </form>
       </footer>
+
     </div>
   );
 }
