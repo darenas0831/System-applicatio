@@ -1,5 +1,6 @@
-
 import sql from "@/lib/db";
+export const dynamic = 'force-dynamic';
+
 import { Hammer, Settings, LogOut, ChevronRight, HardDrive, Wrench } from "lucide-react";
 import Link from 'next/link';
 
