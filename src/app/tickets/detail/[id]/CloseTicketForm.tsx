@@ -14,9 +14,9 @@ interface Material {
 export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId: number, isInstallation: boolean }) {
   const router = useRouter();
   const [materials, setMaterials] = useState<Material[]>([
-    { name: 'Conectores', qty: 2 },
-    { name: 'Fibra Drop (mtr)', qty: 100 },
-    { name: 'Tensores', qty: 4 }
+    { name: 'Conectores', qty: 0 },
+    { name: 'Fibra Drop (mtr)', qty: 0 },
+    { name: 'Tensores', qty: 0 }
   ]);
 
   const [loading, setLoading] = useState(false);
@@ -55,7 +55,7 @@ export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId
   return (
     <form action={handleSubmit} className="space-y-6">
       <input type="hidden" name="ticketId" value={ticketId} />
-      
+
       {/* Materials Menu */}
       <div className="glass-card p-6 border-slate-800/40">
         <div className="flex justify-between items-center mb-6">
@@ -63,30 +63,30 @@ export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId
             <Package className="w-5 h-5 text-blue-400" />
             <h4 className="font-bold text-slate-200">Materiales Usados</h4>
           </div>
-          <button 
-            type="button" 
+          <button
+            type="button"
             onClick={addMaterial}
             className="p-2 bg-slate-900 border border-slate-800 rounded-lg text-slate-400 hover:text-white"
           >
             <Plus className="w-4 h-4" />
           </button>
         </div>
-        
+
         <div className="space-y-4">
           {materials.map((m, idx) => (
             <div key={idx} className="flex items-center justify-between p-3 bg-slate-950/40 rounded-xl border border-slate-800/30">
               <span className="text-sm font-medium text-slate-300">{m.name}</span>
               <div className="flex items-center gap-4">
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={() => updateQty(idx, -1)}
                   className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 active:bg-slate-700"
                 >
                   <Minus className="w-3 h-3" />
                 </button>
                 <span className="text-sm font-bold text-white w-6 text-center">{m.qty}</span>
-                <button 
-                  type="button" 
+                <button
+                  type="button"
                   onClick={() => updateQty(idx, 1)}
                   className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 active:bg-slate-700"
                 >
@@ -105,11 +105,11 @@ export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId
             <Zap className="w-5 h-5 text-amber-500" />
             <h4 className="font-bold text-slate-200">Datos de Instalación</h4>
           </div>
-          
+
           <div className="space-y-4">
             <div className="relative group">
               <p className="text-[10px] text-slate-500 font-bold uppercase mb-2 ml-1 tracking-tighter">NAP (Caja de Distribución)</p>
-              <input 
+              <input
                 name="nap"
                 placeholder="Ej: NAP-Sector-3"
                 required
@@ -120,7 +120,7 @@ export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <p className="text-[10px] text-slate-500 font-bold uppercase mb-2 ml-1 tracking-tighter">Puerto / Precinto</p>
-                <input 
+                <input
                   name="seal_port"
                   placeholder="Puerto 4"
                   required
@@ -129,7 +129,7 @@ export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId
               </div>
               <div>
                 <p className="text-[10px] text-slate-500 font-bold uppercase mb-2 ml-1 tracking-tighter">MAC del Equipo</p>
-                <input 
+                <input
                   name="mac"
                   placeholder="AA:BB:CC..."
                   required
@@ -142,7 +142,7 @@ export default function CloseTicketForm({ ticketId, isInstallation }: { ticketId
       )}
 
       {/* Submit Button */}
-      <button 
+      <button
         disabled={loading}
         className="w-full btn-primary flex items-center justify-center gap-3 py-5 text-lg"
       >
